@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "repo": "",
+  "stack": "",
+  "harnesses": [
+    { "name": "<harness>", "signal": "<the file or setting that proved it>" }
+  ],
+  "checks": {
+    "<slug>": {
+      "status": "present | weak | missing | declined | n-a",
+      "evidence": "<path, config key, or command and what it printed; never a secret value>",
+      "fix": "<one line, weak or missing only>",
+      "reason": "<declined only>",
+      "updated": "<YYYY-MM-DD the status last changed>"
+    }
+  },
+  "runs": []
+}
