@@ -12,7 +12,7 @@ The ticket holds the acceptance criteria and the wiki holds the design, so an ag
 
 ## How to check
 
-This check only applies when the user says docs or tickets live outside the repo. The repo cannot tell you that, so the skill asks after the report (Phase 5). If they name a place (for example Jira, Confluence, Azure DevOps, Notion, Google Drive, Linear, a GitHub or GitLab wiki, SharePoint, YouTrack, Shortcut):
+This check only applies when the user says docs or tickets live outside the repo. The repo cannot tell you that, so the skill asks after the audit and before the report (Phase 4). If they name a place (for example Jira, Confluence, Azure DevOps, Notion, Google Drive, Linear, a GitHub or GitLab wiki, SharePoint, YouTrack, Shortcut):
 
 1. **Look for access in the repo:** MCP config (look in the `MCP config` column of [../harnesses.md](../harnesses.md) for each detected harness), skills or commands that call a CLI, scripts that fetch from the system, and setup docs that explain how to connect.
 2. **Look for access on this machine:** is a CLI for the system installed (for example `command -v acli jira az gh glab linear`)? Is an MCP tool for it already connected in the session you are running in?

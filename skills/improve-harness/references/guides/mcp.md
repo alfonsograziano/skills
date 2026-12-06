@@ -14,6 +14,8 @@ Without access, the agent guesses what it could look up (a table's columns, a ti
 
 Read config files only. Never start an MCP server from the repo's config during the audit: a committed config can run any command.
 
+A system the detected harnesses already provide built in (for example a browser tool that ships with the agent) is covered when the instruction file says to use it for that job; if the instruction file is silent, it is a `weak` gap here, not `missing`. If every needed system is built in, the check is `n-a`. Built in means in the form the team actually runs: the Claude Code CLI has no browser of its own while the desktop app does, and an IDE agent may ship tools its CLI lacks. When the repo does not show which form the team uses and it changes the answer, mark the slug pending and ask in Phase 4.
+
 First find which outside systems the agent needs, from the code and docs (a database driver, a tracker linked in the PR template, a UI, a cloud SDK) and from the user's answers. Then look in the `MCP config` column of [../harnesses.md](../harnesses.md) for each detected harness, and for CLIs plus skills that cover the same systems.
 
 For each needed system, answer:

@@ -14,6 +14,8 @@ Without skills, a repeated workflow lives in someone's head or in the always-loa
 
 Look in the `skills and commands` column of [../harnesses.md](../harnesses.md) for each detected harness. For each skill or command found, read the frontmatter and skim the body.
 
+Third-party skills (vendored, or listed in a lock file such as `skills-lock.json`) count here when a detected harness loads them, but only if they fit this repo. A skill that tells the agent to use a tool, a subagent or a folder this repo and its harnesses do not have (for example a `task` tool from another agent framework, or an output folder that does not exist) makes this check weak. Where third-party skills come from and how they are pinned is judged under `skill-trust`; evals are judged under `skill-evals` for team-written skills only.
+
 Then find the workflows the team repeats by hand. Look in `git log` for commits that touch the same set of files together again and again (a new endpoint plus its route, test and docs; a migration plus a model change; a version bump plus a changelog), in PR titles and templates, in the contributing guide, and in long how-to sections of the instruction file. Typical candidates: adding an endpoint or a component, writing a migration, cutting a release, reviewing a PR, writing a spec, a plan or a task list.
 
 Judge each skill's description. It must be a concrete trigger that says when to use it, for example "Use when adding or changing a test file in api/ ..." A description like "Helps with tests" will not fire at the right time.
@@ -22,7 +24,7 @@ Judge each skill's description. It must be a concrete trigger that says when to 
 - weak: skills exist but miss the main repeated workflows; or descriptions are vague; or a body is a huge dump with no resource files; or a skill sits in a folder no detected harness loads. Name each one.
 - missing: no skills or commands, and the repo has workflows the team repeats.
 
-If the repo has no repeated workflows worth a skill (a tiny library, a one-off script), say so and mark it present with that reason. Third-party skills and their safety are judged under `skill-trust`. The catalog's share of the context is judged under `context-budget`.
+If the repo has no repeated workflows worth a skill (a tiny library, a one-off script), say so and mark it present with that reason. "Add a new X" boilerplate tasks are judged under `scaffolds`, not here. Third-party skills and their safety are judged under `skill-trust`. The catalog's share of the context is judged under `context-budget`.
 
 ## How to add or fix
 

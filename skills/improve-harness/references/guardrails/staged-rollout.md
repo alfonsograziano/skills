@@ -6,7 +6,7 @@ Slug: `staged-rollout`.
 
 A way for a change to reach users a slice at a time: feature flags that keep new code off by default, and canary or staged deploys that send a small share of traffic to the new version first, with old flags tracked and removed. Any flag tool or deploy platform's form counts, down to a typed config flag or a mobile store's phased release.
 
-This check is `n-a` for libraries, CLIs and repos that do not deploy a running service.
+This check is `n-a` for libraries, CLIs, repos that do not deploy a running service, and static or content sites where a bad deploy costs no more than a revert and a redeploy.
 
 ## Why it matters
 

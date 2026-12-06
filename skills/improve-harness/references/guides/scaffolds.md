@@ -18,6 +18,8 @@ This check applies when the team repeats an "add a new X" task. Find out from `g
 - weak: a scaffold exists but produces an old pattern, misses some of the files a real "add X" commit touches, or nothing tells the agent it exists. Name what it misses.
 - missing: the team repeats an "add a new X" task and nothing creates the boilerplate.
 
+This slug owns the "add a new X" gap. A skill that creates the boilerplate makes this check `present`, and when no skill or template does, record the gap here only: under `skills`, judge the other repeated workflows, so one missing "add a post" helper is not counted twice.
+
 ## How to add or fix
 
 Take the two or three most recent "add X" commits as the source of truth. List every file they add or change. That list is the scaffold.

@@ -14,8 +14,8 @@ Without a formatter, an agent's diff mixes real changes with style changes, so r
 
 Look for a formatter and its config: Prettier (`.prettierrc*` or `prettier` in `package.json`), Biome (`biome.json`), Black or Ruff format (`[tool.black]`, `[tool.ruff.format]` in `pyproject.toml`), gofmt or gofumpt (Go needs no config; gofmt is the standard), rustfmt (`rustfmt.toml`), google-java-format, palantir-java-format or Spotless (in `build.gradle*` or `pom.xml`), ktlint or ktfmt, `dotnet format`, php-cs-fixer (`.php-cs-fixer.php`) or Laravel Pint (`pint.json`), RuboCop or Standard, `mix format` (`.formatter.exs`), clang-format (`.clang-format`), shfmt, `terraform fmt`, and `.editorconfig`. Then find the check-mode command and run it on the clean tree: `prettier --check .`, `biome format`, `black --check .`, `ruff format --check`, `test -z "$(gofmt -l .)"` (plain `gofmt -l .` always exits 0, it only lists files), `cargo fmt --check`, `spotless:check`, `dotnet format --verify-no-changes`, `php-cs-fixer fix --dry-run`, `mix format --check-formatted`. Check that the `check-command` runs it.
 
-- present: a formatter config is committed (or the language has one standard style), the check-mode command passes on a clean checkout, and it is part of the `check-command`.
-- weak: a formatter is set up but its check mode is not part of the `check-command`, or the tree is not formatted today, or it covers only some of the main languages. Name which.
+- present: a formatter config is committed (or the language has one standard style), and the check-mode command passes on a clean checkout. Whether the check command runs it is judged under `check-command`, not here.
+- weak: a formatter is set up but has no check mode, or the tree is not formatted today, or it covers only some of the main languages. Name which.
 - missing: no formatter for the main language.
 
 Whether CI runs it is judged under `ci`.

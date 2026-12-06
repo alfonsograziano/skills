@@ -6,7 +6,7 @@ Slug: `observability`.
 
 Signals that show how the running service behaves (structured logs, metrics, traces and symptom-based alerts), ideally kept as code in the repo, plus a way for the agent to read them through a CLI or a read-only MCP server. Any vendor's or open-source stack's form counts.
 
-This check is `n-a` for libraries and repos that do not deploy a running service.
+This check is `n-a` for libraries, repos that do not deploy a running service, and sites whose pages are all built ahead of time (no API routes, jobs or server code doing work per request).
 
 ## Why it matters
 

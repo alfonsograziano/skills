@@ -14,8 +14,8 @@ A linter catches in seconds the mistakes agents make often (an import that does 
 
 List the main languages (by file count or by what the build compiles). For each one, look for a linter and its config: ESLint (`eslint.config.*`, `.eslintrc*`), Biome (`biome.json`), oxlint (`.oxlintrc.json`), Ruff (`[tool.ruff]`, `ruff.toml`), flake8 (`.flake8`, `setup.cfg`), pylint (`[tool.pylint]`), golangci-lint (`.golangci.yml`) or `go vet` and staticcheck, Clippy (`clippy.toml`, `[lints]` in `Cargo.toml`), RuboCop or Standard (`.rubocop.yml`), Checkstyle, PMD, SpotBugs, Error Prone or detekt (`checkstyle.xml`, `detekt.yml`), PHPStan, Psalm or PHP_CodeSniffer (`phpstan.neon`, `psalm.xml`), the Roslyn analyzers for .NET (`.editorconfig` severities, `Directory.Build.props`), Credo (`.credo.exs`), Perl::Critic, clang-tidy or cppcheck, SwiftLint. For the files around the code: shellcheck (`.shellcheckrc`), hadolint (`.hadolint.yaml`), actionlint, and markdownlint or Vale in docs-heavy repos. Then find the lint command, run it on the clean tree (it is read-only and usually fast), and check that the `check-command` runs it.
 
-- present: each main language has a linter, the config is committed, the lint command passes on a clean checkout, and it is part of the `check-command`.
-- weak: a linter exists but fails on a clean checkout (with many errors nobody fixes), or covers only one of several main languages, or is not part of the `check-command`, or most rules are turned off. Name which.
+- present: each main language has a linter, the config is committed, and the lint command passes on a clean checkout. Whether the check command runs it is judged under `check-command`, not here.
+- weak: a linter exists but fails on a clean checkout (with many errors nobody fixes), or covers only one of several main languages, or most rules are turned off. Name which.
 - missing: no linter for the main language. Say where you looked.
 
 Whether CI runs it is judged under `ci`.

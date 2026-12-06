@@ -14,6 +14,8 @@ The agent runs the tests many times per task, so a full-suite-only loop, vague f
 
 If `tests` is missing, this check is `n-a` (see its when line).
 
+Time the whole suite first. If it runs in under about 10 seconds, a scoped run adds nothing: skip that part and judge only the failure messages and the retries and skips.
+
 Find the runner's scoped run and try it on one file: `npx vitest run <file>`, `npx jest <pattern>`, `node --test <file>`, `pytest path::test_name` or `pytest -k <pattern>`, `go test ./pkg/... -run <Name>`, `mvn -Dtest=<Class>#<method> test`, `./gradlew test --tests <pattern>`, `cargo test <name>`, `rspec path:line`, `dotnet test --filter <expr>`, `phpunit --filter <name>`, `prove t/<file>.t`, `mix test path:line`. If the repo wraps the runner in a script, check that the wrapper passes the arguments through. Note how long one file takes.
 
 Read a few assertions: do they use the runner's rich matchers (`toEqual`, `assert x == y` with pytest's rewriting, `assertEquals` with a message, table tests that print the case name) or bare booleans? Search for retries and skips (`retry`, `--reruns`, `@flaky`, `skip`, `xit`, `t.Skip`, `@Disabled`, `[Ignore]`) and check each has a tracking marker: a `@flaky` tag, a quarantine list or folder, or an issue link next to it.

@@ -10,6 +10,8 @@ Tests that state a rule which must hold for every input, and let a library gener
 
 An agent writing both the code and the tests tends to think of the same cases twice. Parsers, serializers, money and data transforms break on the inputs nobody wrote down (empty strings, unicode, huge numbers, rounding at the edge), and a property test finds those for free.
 
+This check is `n-a` when the only transforms read files the team writes by hand (blog frontmatter, a talks list, config), because nobody feeds them hostile or odd input. It applies once a parser, serializer, money or math function takes input from users or other systems.
+
 ## How to check
 
 Search the tests for the libraries: `fc.assert` or `fast-check` imports (JS/TS), `@given` from `hypothesis` (Python), `@Property` (jqwik, Java), `proptest!` or quickcheck (Rust), gopter or `rapid.Check` (Go), FsCheck `Prop.ForAll` (.NET, F#), PropEr or StreamData (Erlang, Elixir). Then check that the code that most needs it (parsers, serializers, money, math, transforms) is covered.

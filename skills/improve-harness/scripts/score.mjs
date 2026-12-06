@@ -10,7 +10,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const PART_WEIGHTS = { sensors: 45, guides: 40, guardrails: 15 };
+// Key order is the print order everywhere (part line, table, JSON): guides, sensors, guardrails, as in the report.
+const PART_WEIGHTS = { guides: 40, sensors: 45, guardrails: 15 };
+const PART_ORDER = Object.keys(PART_WEIGHTS);
 const TIER_WEIGHTS = { critical: 3, important: 2, nice: 1 };
 const STATUS_VALUES = { present: 1, weak: 0.5, missing: 0, declined: 0 };
 const STATUSES = [...Object.keys(STATUS_VALUES), 'n-a'];
@@ -19,18 +21,21 @@ const SYMBOLS = { present: '✓', weak: '~', missing: '✗', declined: '·', 'n-
 const here = dirname(fileURLToPath(import.meta.url));
 const style = (format, text) => (process.stdout.isTTY && typeof util.styleText === 'function' ? util.styleText(format, text) : text);
 
-const HELP = `Usage: score.mjs --state <path> [--catalog <path>] [--record] [--json]
+const HELP = `Usage: score.mjs --state <path> [--catalog <path>] [--record] [--table] [--quiet] [--json]
 
 Scores a harness state file and prints the 0-100 index, the score per part,
 the counts per status, the change since the last recorded run, and the open findings.
 
   --state <path>    path to .harness/state.json (required)
   --catalog <path>  path to the check catalog (default: ../references/checks.md)
-  --record          append this run to "runs" in the state file
+  --record          append this run to "runs" in the state file (with "timing", if timer.mjs wrote it);
+                    an exact repeat of the last recorded run is not added twice; prints only the summary
+  --table           also print the report's Score table (score and counts per part), ready to paste
+  --quiet           print only the summary (index, parts, counts), not the list of findings
   --json            print the result as JSON instead of text
   -h, --help        show this help
 
-Weights: parts sensors ${PART_WEIGHTS.sensors} / guides ${PART_WEIGHTS.guides} / guardrails ${PART_WEIGHTS.guardrails};
+Weights: parts guides ${PART_WEIGHTS.guides} / sensors ${PART_WEIGHTS.sensors} / guardrails ${PART_WEIGHTS.guardrails};
 tiers critical 3 / important 2 / nice 1; status present 1 / weak 0.5 / missing 0 / declined 0; n-a is left out.
 A part with no applicable checks is left out and the other parts share its weight.
 
@@ -99,7 +104,7 @@ function score(catalog, state) {
   const index = weightUsed ? Math.round(weighted / weightUsed) : null;
 
   const tierOrder = Object.keys(TIER_WEIGHTS);
-  findings.sort((a, b) => tierOrder.indexOf(a.tier) - tierOrder.indexOf(b.tier) || PART_WEIGHTS[b.part] - PART_WEIGHTS[a.part] || a.slug.localeCompare(b.slug));
+  findings.sort((a, b) => tierOrder.indexOf(a.tier) - tierOrder.indexOf(b.tier) || PART_ORDER.indexOf(a.part) - PART_ORDER.indexOf(b.part) || a.slug.localeCompare(b.slug));
 
   const totals = Object.fromEntries(STATUSES.map((s) => [s, Object.values(parts).reduce((sum, p) => sum + p.counts[s], 0)]));
   const previous = Array.isArray(state.runs) && state.runs.length ? state.runs[state.runs.length - 1] : null;
@@ -107,7 +112,7 @@ function score(catalog, state) {
   return { index, parts, totals, findings, previous, errors, warnings };
 }
 
-function printText(result) {
+function printText(result, { list = true } = {}) {
   const { index, parts, totals, findings, previous, warnings } = result;
   const partLine = Object.entries(parts)
     .map(([part, data]) => `${part} ${data.score === null ? 'n/a' : data.score}`)
@@ -117,7 +122,7 @@ function printText(result) {
   console.log(partLine);
   console.log(STATUSES.map((s) => `${totals[s]} ${s}`).join(' · '));
 
-  if (findings.length) {
+  if (list && findings.length) {
     console.log('');
     let tier = '';
     for (const finding of findings) {
@@ -132,6 +137,18 @@ function printText(result) {
   for (const warning of warnings) console.error(style('yellow', `warning: ${warning}`));
 }
 
+// The Score table of templates/report.md, so per-part counts are never counted by hand.
+function scoreTable({ index, parts, totals }) {
+  const cells = (counts) => ['present', 'weak', 'missing', 'declined', 'n-a'].map((s) => counts[s]).join(' | ');
+  const lines = ['| part | score | present | weak | missing | declined | n/a |', '|---|---|---|---|---|---|---|'];
+  for (const part of PART_ORDER) {
+    const data = parts[part];
+    lines.push(`| ${part} | ${data.score === null ? 'n/a' : data.score} | ${cells(data.counts)} |`);
+  }
+  lines.push(`| **index** | **${index === null ? 'n/a' : index}** | ${cells(totals)} |`);
+  return lines.join('\n');
+}
+
 let args;
 try {
   args = util.parseArgs({
@@ -139,6 +156,8 @@ try {
       state: { type: 'string' },
       catalog: { type: 'string', default: resolve(here, '../references/checks.md') },
       record: { type: 'boolean', default: false },
+      table: { type: 'boolean', default: false },
+      quiet: { type: 'boolean', default: false },
       json: { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
     },
@@ -173,21 +192,34 @@ if (result.errors.length) {
   process.exit(1);
 }
 
+const canonical = (value) =>
+  JSON.stringify(value, (_key, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b))) : v));
+
+let recordedAgain = false;
 if (args.record) {
   const run = {
     date: new Date().toISOString().slice(0, 10),
     index: result.index,
     parts: Object.fromEntries(Object.entries(result.parts).map(([part, data]) => [part, data.score])),
     counts: result.totals,
+    ...(state.timing ? { timing: state.timing } : {}),
   };
-  state.runs = [...(Array.isArray(state.runs) ? state.runs : []), run];
-  writeFileSync(args.state, `${JSON.stringify(state, null, 2)}\n`);
+  const runs = Array.isArray(state.runs) ? state.runs : [];
+  // Recording twice by mistake would add a fake "no change" run; a real before/after pair differs in index or timing.
+  // Compare with sorted keys, so a run recorded by an older version with another key order still counts as the same.
+  recordedAgain = runs.length > 0 && canonical(runs[runs.length - 1]) === canonical(run);
+  if (!recordedAgain) {
+    state.runs = [...runs, run];
+    writeFileSync(args.state, `${JSON.stringify(state, null, 2)}\n`);
+  }
 }
 
 if (args.json) {
   const { errors, ...rest } = result;
-  console.log(JSON.stringify(rest, null, 2));
+  console.log(JSON.stringify(args.table ? { ...rest, table: scoreTable(result) } : rest, null, 2));
 } else {
-  printText(result);
-  if (args.record) console.log(`\nRecorded this run in ${args.state}`);
+  // The findings list is long; print it once, when the state is first scored, not again on --record.
+  printText(result, { list: !args.quiet && !args.record });
+  if (args.table) console.log(`\n${scoreTable(result)}`);
+  if (args.record) console.log(recordedAgain ? `\nThis run is already the last one recorded in ${args.state}; not added again` : `\nRecorded this run in ${args.state}`);
 }

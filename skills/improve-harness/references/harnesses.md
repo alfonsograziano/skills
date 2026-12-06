@@ -30,6 +30,8 @@ Record every detected harness in `state.json` under `harnesses`, with the signal
 
 - **`AGENTS.md` is the shared format.** Most harnesses read it. When a repo serves several harnesses, keep the content in `AGENTS.md` and make every other entry file a thin bridge to it (an `@AGENTS.md` import, a `contextFileName` setting, or a one-line pointer). Two files with copied content will drift.
 - **A rule a harness never loads does not exist.** The first question for every instruction check is "does the harness in use actually read this file?"
+- **Shared skill installers.** `npx skills` (and similar tools) put skills in `.agents/skills/<name>/`, record each source and hash in `skills-lock.json`, and symlink them into a harness folder such as `.claude/skills/`. `.agents/skills/` and `skills-lock.json` are not a harness signal by themselves: the symlink folders say which harnesses load them. A lock file means the skills are third-party (see `skills` and `skill-trust`).
+- **Agents that run only in CI.** An agent found only in a workflow (for example `opencode run`, `claude-code-action` or a review action that runs a model) is not a detected harness unless the repo also has its files. Judge it under `ci-agents` and, if it reviews PRs, `llm-review`, and name it in the report's Harness line as "in CI".
 - **Skills follow the Agent Skills format** (`<name>/SKILL.md` with `name` and `description` frontmatter) in most harnesses. Only the location differs.
 - **Session history** lives outside the repo (for example `~/.claude/projects/` or `~/.pi/agent/` sessions). The `harness-retro` skill reads it. This skill does not.
 
