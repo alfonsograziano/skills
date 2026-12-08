@@ -1,9 +1,9 @@
 ---
-name: improve-harness
-description: Audit a repo's coding-agent setup (instruction files, rules, docs, specs, skills, scripts, MCP, tests, CI, scanners, permissions, hooks), score it 0-100, then apply the fixes the user picks from an editable plan, and re-score. Use when someone wants to make a repo agent-ready, set up, audit or fix their harness, asks why the coding agent keeps getting things wrong in this codebase or what their AGENTS.md is missing, or says "improve harness", "fix my harness" or "audit and fix my agent setup". Works on existing repos in any language and with any coding agent. Not for the lessons of one session (harness-retro) or for reviewing a diff (code review).
+name: harness-audit
+description: Audit a repo's coding-agent setup (instruction files, rules, docs, specs, skills, scripts, MCP, tests, CI, scanners, permissions, hooks), score it 0-100 and propose the fixes that matter most. Changes nothing until the user picks fixes and approves an editable plan; then applies them, verifies each one and re-scores. Use when someone wants to make a repo agent-ready, audit, set up or fix their harness, asks why the coding agent keeps getting things wrong in this codebase or what their AGENTS.md is missing, or says "harness audit", "audit my harness", "improve harness" or "fix my agent setup". Works on existing repos in any language and with any coding agent. Not for the lessons of one session (harness-retro) or for reviewing a diff (code review).
 ---
 
-# improve-harness
+# harness-audit
 
 You audit the harness around the coding agent in this repo, show the user what is missing, and then fix what they pick. You propose. The user decides. You never change the repo before the user has approved a plan.
 
@@ -98,6 +98,7 @@ Keep each line short. The detail goes in the report, not in the progress lines.
    - Reuse earlier answers. A question the user already answered (who works on the repo, where docs live, whether agents run in parallel, whether the test run is allowed) is not asked again as a fresh question. Put the earlier answers in one line of the next question message ("Last time you said: just you, parallel agents, all docs in the repo. Still true?"), and log the confirmation or the change as a new decision.
 
    If `.harness/` holds only a `.timer.json`, an earlier run stopped before it wrote anything: `timer.mjs start` restarts the clock (it warns), and the run is a first run.
+6. **Retros.** The `harness-retro` skill writes to `.harness/retros/`, one file per retro, and tags each finding with the slug that owns it. Read the retros newer than the last audit (all of them on a first run) and print one line: how many, and the slugs they name. Each one is evidence from a real session: a slug a retro found failing is not `present` unless its Verification table shows the fix passed. Quote the retro file in that slug's evidence.
 
 ## Phase 2: Inventory and harness detection
 

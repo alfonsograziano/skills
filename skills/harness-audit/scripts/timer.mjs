@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Times a phase of an improve-harness run (the audit or the apply) and writes the result into .harness/state.json.
+// Times a phase of an harness-audit run (the audit or the apply) and writes the result into .harness/state.json.
 // Zero dependencies. Node 18.3+ (colors need 20.12+, and are skipped on older versions).
 //
 // While a phase runs, its clock lives in .harness/.timer.json. `stop` moves it into state.json under

@@ -6,7 +6,7 @@
 - **Analysis:** <the `Report line` timer.mjs printed on `stop --phase audit`, as it is; `<analysis>` until the clock stops>
 - **Apply:** <the `Report line` timer.mjs printed on `stop --phase apply`, as it is; leave this line out until the apply phase has run>
 
-This file is written by the improve-harness skill. The sections above the log show the state today and are rewritten on every run. The log at the bottom keeps the history: one entry per run, newest on top, started when the report is first written and finished at the end of the run. Old entries are never edited. Every check is named by its slug.
+This file is written by the harness-audit skill. The sections above the log show the state today and are rewritten on every run. The log at the bottom keeps the history: one entry per run, newest on top, started when the report is first written and finished at the end of the run. Old entries are never edited. Every check is named by its slug.
 
 ## Score
 
