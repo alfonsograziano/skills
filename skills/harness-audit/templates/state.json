@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "repo": "",
+  "stack": "",
+  "harnesses": [
+    { "name": "<harness>", "signal": "<the file or setting that proved it>" }
+  ],
+  "checks": {
+    "<slug>": {
+      "status": "present | weak | missing | declined | n-a",
+      "evidence": "<path, config key, or command and what it printed; never a secret value>",
+      "fix": "<one line, weak or missing only>",
+      "reason": "<declined only>",
+      "updated": "<YYYY-MM-DD the status last changed>"
+    }
+  },
+  "timing": {
+    "audit": {
+      "startedAt": "<written by timer.mjs, e.g. 2026-12-06T14:02:11+01:00>",
+      "endedAt": "<written by timer.mjs>",
+      "elapsed": "<written by timer.mjs, e.g. 10m 32s>",
+      "elapsedSeconds": 0,
+      "wallSeconds": 0,
+      "waitingOnUserSeconds": 0
+    },
+    "apply": "<same shape, written by timer.mjs when the apply phase stops>"
+  },
+  "decisions": [
+    {
+      "at": "<written by decision.mjs, e.g. 2026-12-06T14:03:40+01:00>",
+      "run": "<written by decision.mjs: the audit start of the run it belongs to>",
+      "phase": "audit | apply",
+      "question": "<the question as asked, or what was decided>",
+      "answer": "<the user's answer, in their words; never a secret value>",
+      "slugs": ["<slugs the answer affects, if any>"]
+    }
+  ],
+  "runs": []
+}
