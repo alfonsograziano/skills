@@ -20,7 +20,7 @@ Never write a secret value into evidence, the report or chat. For every hit, rec
 2. **Example file.** One exists (`.env.example`, `.env.sample`, `.env.template`, `config.example.yaml`, `settings.example.py`, `config/credentials.yml.example`, or a README table), lists every variable the code reads, and holds only fake or empty values. Compare it with the variables the code really reads (`process.env.`, `os.environ`, `os.Getenv`, `System.getenv`, `ENV[`, `Environment.GetEnvironmentVariable`, `env(`).
 3. **Code and history.** Scan for key shapes. Use a scanner if one is installed, with its redact option where it has one (for example `gitleaks git --redact`, `trufflehog`, `detect-secrets`, `ggshield`), or grep and count only: `git log -p --all | grep -cE 'AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{36}|xox[baprs]-|sk-[A-Za-z0-9]{20,}'`, then locate each hit without printing it to the report. On a big repo, limit it to the last few hundred commits and say so in the evidence. Read every hit before you call it a leak; test fixtures and docs often hold fake keys.
 4. **Committed config.** Agent and tool config in the repo (MCP config files from the `MCP config` column of [../harnesses.md](../harnesses.md), harness settings, CI files, docker-compose files) holds no literal token, key or password. Values come from environment variables or a secret store.
-5. **Instruction file.** It names where secrets come from. The "never commit secrets" boundary itself is judged under `agents-boundaries`.
+5. **Instruction file.** It names where secrets come from, so the agent knows how to get a value it needs instead of hardcoding one.
 6. **Fixtures.** Test fixtures and seed data hold no real personal data or production dumps. Look for large SQL or JSON dumps, real-looking emails and phone numbers, and files named after production.
 
 - present: 1 to 6 hold.
@@ -49,7 +49,7 @@ id_rsa*
 
 - **Committed config.** Replace each literal token with an environment variable reference in the format that config supports, and add the variable to the example file.
 - **Example file.** Build it from the variables the code really reads, with a fake value and a one-line comment for each. Use the ecosystem's usual name.
-- **Instruction file.** Add one line to the boundaries: "Never commit secrets or read `.env`. Real values come from `<env, secrets manager, 1Password CLI, Doppler, Vault, SOPS>`; new variables go in `.env.example` with a fake value."
+- **Instruction file.** Add one line: "Real secret values come from `<env, secrets manager, 1Password CLI, Doppler, Vault, SOPS>`; new variables go in `.env.example` with a fake value." Do not add a "never commit secrets" line: models already follow it, and `secret-scan` enforces it.
 - **Fixtures.** Replace real data with generated data (Faker, factory libraries, or a seed script). Flag this as a separate task in the plan if the dump is large.
 - New leaks are caught by `secret-scan`; agent reads of secret files are blocked by `permissions`.
 

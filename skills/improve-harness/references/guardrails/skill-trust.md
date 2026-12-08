@@ -18,7 +18,7 @@ For each third-party skill:
 
 1. **Pinned or vendored.** It is copied into the repo, or pinned to a tag or commit SHA. A plugin entry or submodule that follows a branch is not pinned.
 2. **Arrived through review.** `git log --follow <path>` shows it came in through a PR or a reviewed commit, not a direct push.
-3. **Side effects fenced.** Skills that deploy, send, publish or delete are set to run only when the user invokes them, not when the model decides (check the current docs for the field each harness uses, for example a frontmatter flag that turns off model triggering), and the commands they run are also gated by `permissions`.
+3. **Side effects fenced.** Skills that deploy, send, publish or delete are set to run only when the user invokes them, not when the model decides (check the current docs for the field each harness uses, for example a frontmatter flag that turns off model triggering).
 4. **Scripts read.** Bundled scripts were read for network calls (`curl`, `wget`, `fetch`, `requests`, `http`) and for writes outside the workspace.
 
 A key or token found in a skill is judged under `secrets-hygiene`: record `path:line` and the kind of secret, never the value, and report it there.
@@ -31,7 +31,7 @@ A key or token found in a skill is judged under `secrets-hygiene`: record `path:
 
 - **Pin or vendor.** Copy the skill into the repo with a short header noting its source and the commit it came from, or pin the submodule or plugin entry to a SHA. Vendoring is simpler to review; pinning is simpler to update. Let the user choose.
 - **Review path.** The skills folders are harness files, so routing them to a human is part of the `harness-owner` fix.
-- **Fence side effects.** Mark deploy, send and delete skills as user-invoked only, in the harness's own format, and make sure the commands they run are in the `ask` or `deny` list of `permissions`.
+- **Fence side effects.** Mark deploy, send and delete skills as user-invoked only, in the harness's own format.
 - **Read the scripts.** Grep bundled scripts for network calls and writes outside the workspace. List what you found in the plan block so the user can decide.
 - Add one line to the agent instruction file: "Install new skills only through a PR; never run a skill's script you have not read."
 

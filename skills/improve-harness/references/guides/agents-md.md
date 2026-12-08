@@ -25,8 +25,8 @@ The agent starts each session knowing only what the instruction set tells it, an
 - missing: no commands, or the commands live only in the README with nothing pointing there.
 
 **`agents-boundaries`**
-- present: boundaries in three tiers. **Always** (run the checks before you finish), **ask first** (migrations, lockfiles, infra config, CI workflows, new dependencies), **never** (commit secrets, edit generated code, force-push). Each has its reason, and each "don't" says what to do instead.
-- weak: a flat list of "never" with no reasons and no alternatives, or no ask-first tier, or "never commit secrets" is not among them.
+- present: boundaries in three tiers. **Always** (run the checks before you finish), **ask first** (migrations, lockfiles, infra config, CI workflows, new dependencies), **never** (edit generated code, force-push, touch production data). Each has its reason, and each "don't" says what to do instead. Judge only boundaries specific to this repo: a rule every model already follows (do not commit secrets, do not delete the repo) or one a gate already enforces adds tokens and changes nothing, so its absence is not a finding.
+- weak: a flat list of "never" with no reasons and no alternatives, or no ask-first tier.
 - missing: no boundaries.
 
 **`agents-links`** (when: `agents-file` is present)

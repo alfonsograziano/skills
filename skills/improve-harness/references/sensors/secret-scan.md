@@ -41,7 +41,7 @@ Put known fake secrets in test fixtures into an allowlist, one entry each, never
 
 Turning on the code host's secret scanning or push protection is a shared setting: write the exact command or settings path into the plan and apply it only with the user's approval (see SKILL.md).
 
-Add a line to the instruction file next to the "never commit secrets" rule: "A secret scanner runs in the hook and CI. If it fires, remove the value and use an env var; tell the user if the value was real."
+Add a line to the instruction file: "A secret scanner runs in the hook and CI. If it fires, remove the value and use an env var; tell the user if the value was real."
 
 ## How to verify
 

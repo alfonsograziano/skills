@@ -18,9 +18,9 @@ Look in the `hooks` column of [../harnesses.md](../harnesses.md) for each detect
 2. **Lockfiles.** Hand edits to `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `poetry.lock`, `uv.lock`, `Cargo.lock`, `go.sum`, `Gemfile.lock`, `composer.lock`, `packages.lock.json` and the like are blocked on the edit tools, and the message names the install or update command.
 3. **Quality of the hook.** The scripts are committed next to the config, run in well under a second, and print a clear message that says what to do instead.
 
-Dangerous commands and secret-file reads are judged under `permissions` and count as covered here when `permissions` denies them. They become part of this check only where the harness's permissions cannot express the block (no permission settings, or a pattern the permission syntax cannot match); then add them as item 4.
+Secret-file reads are judged under `permissions`. They become part of this check only where the harness has no permission settings that can deny them; then add them as item 4. Destructive commands are not scored by any check: interactive agents already ask before running them.
 
-Only include items that apply. If the repo has no generated or vendored code and no lockfile, and `permissions` can express every block it needs, there is nothing for this check to guard: mark it `n-a` and say why.
+Only include items that apply. If the repo has no generated or vendored code and no lockfile, and `permissions` can deny secret reads, there is nothing for this check to guard: mark it `n-a` and say why.
 
 - present: every item that applies is blocked by a committed hook that gives a clear "do this instead".
 - weak: committed hooks exist but miss an item that applies, or they block with no message, or they are slow enough that people turn them off, or the only hooks live in a user's home folder.
@@ -53,7 +53,7 @@ Rules for applying this check:
 - Only block what a machine can check: a path or a file type. Design judgments cannot go in a hook (see [../harness-primer.md](../harness-primer.md)).
 - Derive the paths from this repo: its real generated folders, its vendored folders, its lockfiles, its generator and install commands.
 - Keep each hook fast and with no network calls. Every agent action pays for it.
-- Add command or secret blocks here only when `permissions` cannot express them for this harness, and say so in the plan.
+- Add a secret-read block here only when `permissions` cannot express it for this harness, and say so in the plan.
 - Apply this block last, together with `permissions`, because it changes the running agent's own hooks.
 
 ## How to verify

@@ -41,7 +41,7 @@ Write a short move list into the plan, one line per piece: what it is, where it 
 
 - "Release steps (40 lines in AGENTS.md) → a `release` skill, because only release tasks need them."
 - "`api/` error format rule in AGENTS.md → a rule scoped to `api/**`."
-- "Never edit `src/generated/` → a pre-action hook under `hook-guards`, plus a deny rule under `permissions`; keep one line in AGENTS.md saying how to regenerate."
+- "Never edit `src/generated/` → a pre-action hook under `hook-guards`; keep one line in AGENTS.md saying how to regenerate."
 - "Never call the database from a controller → an ADR, a scoped rule on the controllers folder with the reason, a line in the review checklist, and an import-boundary test under `arch-fitness` for the part a tool can see."
 - "IMPORTANT: always run the tests → delete the shouting; the check command runs in the pre-commit hook under `pre-commit`."
 
